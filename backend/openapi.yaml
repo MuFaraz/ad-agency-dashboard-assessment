@@ -1,0 +1,109 @@
+openapi: 3.0.0
+info:
+  title: AdGov Agency - Campaign Management API
+  description: API for managing advertising campaigns and AI content generation.
+  version: 1.0.0
+servers:
+  - url: http://localhost:3001
+    description: Development server
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Campaign:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        client:
+          type: string
+        status:
+          type: string
+          enum: [active, paused, ended]
+        budget:
+          type: number
+        spend:
+          type: number
+        impressions:
+          type: integer
+        clicks:
+          type: integer
+        conversions:
+          type: integer
+paths:
+  /auth/login:
+    post:
+      summary: Authenticate user and get JWT
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+  /campaigns:
+    get:
+      summary: List all campaigns
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+    post:
+      summary: Create new campaign
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+      responses:
+        "201":
+          description: Created
+  /campaigns/{id}:
+    get:
+      summary: Get single campaign with full metrics
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+    put:
+      summary: Update campaign
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Updated
+    delete:
+      summary: Soft delete campaign
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: Deleted
