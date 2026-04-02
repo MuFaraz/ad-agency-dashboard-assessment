@@ -1,0 +1,46 @@
+{
+  "campaigns": [
+    {
+      "id": "c001",
+      "name": "Lumiere Summer Launch",
+      "client": "Lumiere Skincare",
+      "status": "active",
+      "budget": 50000,
+      "spend": 32450,
+      "impressions": 2400000,
+      "clicks": 48000,
+      "conversions": 1200,
+      "ctr": 2.0,
+      "roas": 4.5,
+      "date": "2024-03-01"
+    },
+    {
+      "id": "c002",
+      "name": "Autumn Refresh",
+      "client": "Bloom Florist",
+      "status": "paused",
+      "budget": 20000,
+      "spend": 5000,
+      "impressions": 500000,
+      "clicks": 10000,
+      "conversions": 300,
+      "ctr": 2.0,
+      "roas": 3.8,
+      "date": "2024-03-05"
+    },
+    {
+      "id": "c003",
+      "name": "Holiday Blitz",
+      "client": "Gifts R Us",
+      "status": "active",
+      "budget": 100000,
+      "spend": 85000,
+      "impressions": 8000000,
+      "clicks": 150000,
+      "conversions": 5000,
+      "ctr": 1.88,
+      "roas": 5.2,
+      "date": "2024-03-10"
+    }
+  ]
+}
